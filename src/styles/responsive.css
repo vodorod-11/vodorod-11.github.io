@@ -1,0 +1,41 @@
+/* Reduced-motion + responsive overrides — imported after section
+   partials so they win the cascade, as in the original single file. */
+@keyframes rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal.in { animation:none; }
+  .btn, .proj, .job-card, .tabs button, .route-stop, .route-stop::before, .route-stop::after,
+  .route .stop, .route .r-where, .route .r-what, .proj-more, .proj-toggle .chev,
+  .job-more, .job-toggle .chev, .job .node, .job .node::after,
+  .quest-nav-stop, .quest-nav-diamond, .quest-expand-all { transition:none; }
+  .btn:hover, .proj:hover { transform:none; }
+  .route-stop:hover .r-where, .route-stop:hover .r-what,
+  .route-stop:focus-visible .r-where, .route-stop:focus-visible .r-what { transform:none; }
+  .route-stop:hover .stop, .route-stop:focus-visible .stop { transform:rotate(45deg); }
+  .job.quest-flash .job-card, .job.quest-flash .node { animation:none; }
+  .job.quest-flash .job-card { border-color:var(--accent2); box-shadow:0 0 0 2px rgba(232,200,122,.75); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .quest-layout { grid-template-columns:minmax(0,1fr); }
+  .quest-nav { display:none; }
+}
+@media (max-width: 920px) {
+  .hero-grid { grid-template-columns:1fr; }
+  .route-card { max-width:560px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .proj-grid, .skill-groups, .edu-grid { grid-template-columns:1fr; }
+  nav.links { order:3; width:100%; margin-left:0; }
+  section { scroll-margin-top:132px; }
+  .job { scroll-margin-top:166px; }
+}
+@media (max-width: 540px) {
+  body { font-size:16px; }
+  .stats { gap:10px; }
+  .stat { padding:16px; }
+  .job { padding-left:40px; }
+  .job .when { margin-left:0; width:100%; }
+  .brand small { display:none; }
+  .ctas .btn { flex:1 1 auto; justify-content:center; }
+  .route-card { padding:22px 20px 18px; }
+}
