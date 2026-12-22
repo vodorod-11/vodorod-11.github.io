@@ -53,6 +53,10 @@ export interface Role {
   org: string;
   when: string;
   project?: string;
+  /** One-line summary, always visible on the collapsed card. */
+  summary: string;
+  /** Short label for the quest-log mini-nav. */
+  navLabel: string;
   bullets: string[];
   current?: boolean;
 }
