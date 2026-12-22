@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Nenko Ivanov — Senior Platform Engineer at Gameloft Sofia, in the Sofia Metropolitan Area, Bulgaria. CI/CD pipelines, Kubernetes, Python automation and AAA game release engineering." />
+<link rel="icon" href="data:," />
+<title>Nenko Ivanov — Senior Platform Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Cinzel:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+<style>
+  button, a.btn { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { overflow-x: clip; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    --bg:#100b06; --bg2:#1a1208;
+    --surface:rgba(212,169,78,.055); --surface-solid:#1c1409;
+    --ink:#f5ead2; --muted:#cdb88f; --faint:#a68c5f;
+    --accent:#d4a94e; --accent2:#e8c87a; --accent3:#b07d2b;
+    --line:rgba(212,169,78,.26); --chip:rgba(212,169,78,.11);
+    --radius:10px; --glow:0 0 46px rgba(212,169,78,.13);
+    --display:"Cinzel",Georgia,serif; --serif:"Newsreader",Georgia,serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --nav-bg:rgba(16,11,6,.88);
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,sans-serif;
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent2); outline-offset:3px; border-radius:4px; }
+  ::selection { background:var(--accent); color:#1c1206; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 clamp(18px,4vw,44px); }
+
+  /* ---------- Ambient: ember-dark map ---------- */
+  .ambient { position:fixed; inset:0; width:100%; max-width:100vw; z-index:-2; overflow:hidden; pointer-events:none; background:var(--bg); }
+  .ambient::before {
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(760px 480px at 14% -8%, rgba(212,169,78,.20), transparent 62%),
+      radial-gradient(700px 540px at 98% 10%, rgba(176,125,43,.16), transparent 62%),
+      linear-gradient(180deg, var(--bg2), var(--bg) 48%);
+  }
+  .ambient::after {
+    content:""; position:absolute; inset:0; opacity:.32;
+    background-image:radial-gradient(circle, rgba(212,169,78,.4) 1px, transparent 1.6px);
+    background-size:44px 44px;
+    mask-image:radial-gradient(ellipse 95% 60% at 50% 0%, #000 25%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 95% 60% at 50% 0%, #000 25%, transparent 80%);
+  }
+  #embers { position:fixed; inset:0; width:100%; height:100%; max-width:100vw; z-index:-1; pointer-events:none; }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position:sticky; top:0; z-index:50; background:var(--nav-bg);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner { display:flex; align-items:center; gap:18px; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; }
+  .brand { display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink); font-weight:800; letter-spacing:-.01em; }
+  .brand .mark {
+    width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:50%;
+    font-family:var(--display); font-size:14px; font-weight:700; color:#1c1206;
+    background:linear-gradient(135deg,var(--accent2),var(--accent3)); box-shadow:var(--glow);
+  }
+  .brand small { display:block; font-weight:500; font-size:11.5px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+  nav.links { display:flex; gap:2px; flex-wrap:wrap; margin-left:auto; }
+  nav.links a {
+    color:var(--muted); text-decoration:none; font-size:14px; font-weight:600;
+    padding:9px 9px; border-radius:9px; display:inline-flex; align-items:center;
+  }
+  nav.links a:hover { color:var(--ink); background:var(--chip); }
+
+  /* ---------- Hero ---------- */
+  .hero { position:relative; overflow:clip; padding:clamp(48px,8vw,100px) 0 clamp(30px,5vw,56px); }
+  .hero-contours {
+    position:absolute; top:-20px; right:0; width:min(720px,100%); max-width:100%; height:auto;
+    opacity:.5; pointer-events:none; z-index:-1;
+  }
+  .hero-grid { display:grid; grid-template-columns:1.12fr .88fr; gap:clamp(30px,5vw,68px); align-items:center; }
+  .eyebrow {
+    font-family:var(--display); font-size:12.5px; font-weight:700; letter-spacing:.28em;
+    text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:12px;
+  }
+  .eyebrow::before { content:""; width:28px; height:1px; background:var(--accent); flex:none; }
+  h1 {
+    font-family:var(--display); font-weight:800; letter-spacing:.01em; line-height:1.02;
+    font-size:clamp(48px,8vw,92px); margin:18px 0 6px;
+  }
+  h1 .grad {
+    background:linear-gradient(95deg,var(--accent2),var(--accent) 55%,var(--accent3));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .role { font-size:clamp(19px,2.6vw,25px); font-weight:700; margin:12px 0 0; }
+  .role span { color:var(--muted); font-weight:500; }
+  .pitch { color:var(--muted); font-size:clamp(16.5px,2vw,19px); max-width:35em; margin:16px 0 0; }
+  .ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .btn {
+    display:inline-flex; align-items:center; gap:9px; text-decoration:none; cursor:pointer;
+    font:inherit; font-weight:700; font-size:15.5px; padding:12px 20px; border-radius:999px;
+    border:1px solid var(--line); color:var(--ink); background:var(--surface);
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover { transform:translateY(-2px); border-color:var(--accent); }
+  .btn.primary {
+    background:linear-gradient(120deg,var(--accent2),var(--accent)); color:#1c1206;
+    border-color:transparent; box-shadow:var(--glow);
+  }
+  .btn svg { width:17px; height:17px; flex:none; }
+  .hero-meta { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:26px; color:var(--faint); font-size:14px; font-family:var(--mono); }
+  .hero-meta b { color:var(--muted); font-weight:600; }
+
+  /* Route card — the journey, no character */
+  .route-card {
+    background:linear-gradient(165deg, rgba(212,169,78,.10), rgba(212,169,78,.03) 55%, rgba(0,0,0,.28));
+    border:1px solid rgba(212,169,78,.45); border-radius:16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45), var(--glow);
+    padding:26px 26px 22px;
+  }
+  .route-card .rc-head {
+    display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding-bottom:16px; border-bottom:1px solid var(--line);
+  }
+  .route-card .rc-title { font-family:var(--display); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:13px; color:var(--accent2); }
+  .route-card .rc-coords { font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .route { list-style:none; margin:0; padding:6px 0 0; position:relative; }
+  .route::before {
+    content:""; position:absolute; left:7px; top:22px; bottom:26px; width:2px;
+    background:repeating-linear-gradient(180deg,var(--accent) 0 6px,transparent 6px 13px); opacity:.7;
+  }
+  .route li { position:relative; padding:12px 0 12px 36px; }
+  .route .stop {
+    position:absolute; left:0; top:17px; width:16px; height:16px; border-radius:3px;
+    transform:rotate(45deg); background:var(--surface-solid); border:2px solid var(--accent);
+    display:grid; place-items:center;
+  }
+  .route .stop::after { content:""; width:5px; height:5px; background:var(--accent); }
+  .route li.here .stop { background:var(--accent); box-shadow:0 0 0 6px var(--chip), var(--glow); }
+  .route li.here .stop::after { background:#1c1206; }
+  .route .r-when { font-family:var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+  .route .r-where { font-family:var(--display); font-weight:700; letter-spacing:.03em; font-size:17px; line-height:1.3; margin-top:1px; }
+  .route .r-what { color:var(--muted); font-size:14.5px; margin-top:1px; }
+  .route-card .rc-foot {
+    margin-top:14px; padding-top:16px; border-top:1px solid var(--line);
+    display:flex; flex-wrap:wrap; gap:6px 18px; font-family:var(--mono); font-size:12.5px; color:var(--muted);
+  }
+  .route-card .rc-foot b { color:var(--accent2); font-weight:600; }
+
+  /* ---------- Stats ---------- */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:clamp(30px,4.5vw,50px) 0 0; }
+  .stat { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; }
+  .stat .num { font-family:var(--display); font-weight:800; font-size:clamp(34px,4.4vw,50px); line-height:1; }
+  .stat .num em { font-style:normal; color:var(--accent); }
+  .stat .lab { color:var(--muted); font-size:14px; margin-top:8px; line-height:1.45; }
+
+  /* ---------- Sections ---------- */
+  section { padding:clamp(52px,7vw,88px) 0 0; scroll-margin-top:96px; }
+  .sec-head { display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin:10px 0 0; }
+  h2 { font-family:var(--display); font-weight:700; letter-spacing:.02em; font-size:clamp(30px,4.4vw,48px); line-height:1.08; margin:0; }
+  .sec-sub { color:var(--muted); max-width:46em; margin:12px 0 0; font-size:16.5px; }
+  .sec-rule { height:1px; background:linear-gradient(90deg,var(--accent),transparent 65%); margin:24px 0 32px; border:0; }
+
+  /* ---------- Projects ---------- */
+  .proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .proj {
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; position:relative; overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .proj::before {
+    content:""; position:absolute; inset:0 0 auto 0; height:3px;
+    background:linear-gradient(90deg,var(--accent2),var(--accent3)); opacity:.9;
+  }
+  .proj:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:var(--glow); }
+  .proj .p-kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .proj h3 { font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.02em; margin:9px 0 0; line-height:1.25; }
+  .proj .p-org { color:var(--faint); font-size:14px; font-weight:600; margin-top:5px; }
+  .proj p { color:var(--muted); font-size:15.5px; margin:13px 0 0; }
+  .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+  .tag {
+    font-family:var(--mono); font-size:12px; font-weight:500; color:var(--muted);
+    background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:4px 11px;
+  }
+
+  /* ---------- Timeline: the quest log ---------- */
+  .timeline { position:relative; margin:6px 0 0; padding:0; list-style:none; }
+  .timeline::before {
+    content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px;
+    background:repeating-linear-gradient(180deg,var(--accent) 0 7px,transparent 7px 15px); opacity:.75;
+  }
+  .job { position:relative; padding:0 0 34px 52px; }
+  .job:last-child { padding-bottom:4px; }
+  .job .node {
+    position:absolute; left:2px; top:5px; width:20px; height:20px; border-radius:3px;
+    transform:rotate(45deg); background:var(--surface-solid); border:2px solid var(--accent);
+    display:grid; place-items:center; z-index:1;
+  }
+  .job .node::after { content:""; width:7px; height:7px; border-radius:1px; background:var(--accent); }
+  .job.current .node { box-shadow:0 0 0 6px var(--chip), var(--glow); }
+  .job-card {
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px; transition:border-color .25s ease, box-shadow .25s ease;
+  }
+  .job-card:hover { border-color:var(--accent); box-shadow:var(--glow); }
+  .job-top { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .job h3 { font-family:var(--display); font-size:18px; font-weight:700; letter-spacing:.03em; margin:0; }
+  .job .org { color:var(--accent); font-weight:700; font-size:15.5px; margin-top:2px; }
+  .job .when { margin-left:auto; font-family:var(--mono); font-size:12.5px; color:var(--faint); white-space:nowrap; }
+  .job .now-badge {
+    font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+    color:#1c1206; background:var(--accent); border-radius:999px; padding:3px 10px;
+  }
+  .job .project { margin-top:8px; font-size:14.5px; color:var(--muted); }
+  .job .project b { color:var(--ink); font-weight:700; }
+  .job ul { margin:12px 0 0; padding:0; list-style:none; }
+  .job li { color:var(--muted); font-size:15.5px; padding-left:22px; position:relative; margin-top:7px; }
+  .job li::before { content:"◆"; position:absolute; left:2px; top:6px; font-size:9px; color:var(--accent); }
+
+
+  /* ---------- Skills ---------- */
+  .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+  .tabs button {
+    font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; padding:10px 18px;
+    border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted);
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .tabs button:hover { color:var(--ink); border-color:var(--accent); }
+  .tabs button[aria-selected="true"] {
+    background:linear-gradient(120deg,var(--accent2),var(--accent)); color:#1c1206;
+    border-color:transparent; box-shadow:var(--glow);
+  }
+  .skill-groups { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .skill-group { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:24px; }
+  .skill-group[hidden] { display:none; }
+  .skill-group h3 { margin:0; font-size:16px; font-weight:800; display:flex; align-items:center; gap:10px; }
+  .skill-group h3 .ico { color:var(--accent); display:inline-flex; }
+  .skill-group h3 .ico svg { width:19px; height:19px; }
+  .skill-group .tags { margin-top:16px; }
+  .skill-group .tag { font-size:13px; padding:6px 13px; color:var(--ink); }
+  .skill-note { color:var(--faint); font-size:14px; margin-top:16px; font-family:var(--mono); }
+
+  /* ---------- Education / languages ---------- */
+  .edu-grid { display:grid; grid-template-columns:1.15fr .85fr; gap:16px; align-items:start; }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px; }
+  .card h3 { margin:0 0 16px; font-family:var(--display); letter-spacing:.04em; font-size:15px; font-weight:700; }
+  .edu-item { padding:14px 0; border-top:1px solid var(--line); }
+  .edu-item:first-of-type { border-top:0; padding-top:2px; }
+  .edu-item .e-title { font-weight:700; font-size:16.5px; }
+  .edu-item .e-sub { color:var(--muted); font-size:14.5px; margin-top:2px; }
+  .edu-item .e-when { font-family:var(--mono); font-size:12.5px; color:var(--faint); margin-top:3px; }
+  .lang { margin-top:18px; }
+  .lang:first-of-type { margin-top:2px; }
+  .lang-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-size:15.5px; }
+  .lang-top b { font-weight:700; }
+  .lang-top span { font-family:var(--mono); font-size:12.5px; color:var(--accent); font-weight:600; text-align:right; }
+  .lang-bar { height:7px; border-radius:99px; background:var(--chip); border:1px solid var(--line); margin-top:8px; overflow:hidden; }
+  .lang-bar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+  .interests { display:flex; flex-wrap:wrap; gap:7px; margin-top:6px; }
+  .interests .tag { font-size:13px; padding:6px 13px; }
+
+  /* ---------- Contact / footer ---------- */
+  .contact {
+    margin-top:clamp(60px,8vw,100px); border:1px solid rgba(212,169,78,.45);
+    border-radius:16px; box-shadow:var(--glow);
+    background:linear-gradient(165deg, rgba(212,169,78,.10), rgba(212,169,78,.03) 55%, rgba(0,0,0,.28));
+    padding:clamp(34px,5.5vw,60px); text-align:center; position:relative; overflow:hidden;
+  }
+  .contact .eyebrow { justify-content:center; }
+  .contact .eyebrow::after { content:""; width:28px; height:1px; background:var(--accent); flex:none; }
+  .contact h2 { font-size:clamp(34px,5.4vw,58px); margin-top:16px; }
+  .contact p { color:var(--muted); max-width:38em; margin:16px auto 0; font-size:17px; }
+  .contact .ctas { justify-content:center; }
+  footer { padding:38px 0 56px; color:var(--faint); font-size:13.5px; display:flex; flex-wrap:wrap; gap:8px 26px; justify-content:space-between; }
+  footer a { color:var(--muted); text-decoration:none; font-weight:600; padding:6px 2px; display:inline-block; }
+  footer a:hover { color:var(--accent); }
+
+  /* ---------- Reveal ---------- */
+  .reveal.in { animation:rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal.in { animation:none; }
+    .btn, .proj, .job-card, .tabs button { transition:none; }
+    .btn:hover, .proj:hover { transform:none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 920px) {
+    .hero-grid { grid-template-columns:1fr; }
+    .route-card { max-width:560px; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .proj-grid, .skill-groups, .edu-grid { grid-template-columns:1fr; }
+    nav.links { order:3; width:100%; margin-left:0; }
+    section { scroll-margin-top:132px; }
+  }
+  @media (max-width: 540px) {
+    body { font-size:16px; }
+    .stats { gap:10px; }
+    .stat { padding:16px; }
+    .job { padding-left:40px; }
+    .job .when { margin-left:0; width:100%; }
+    .brand small { display:none; }
+    .ctas .btn { flex:1 1 auto; justify-content:center; }
+    .route-card { padding:22px 20px 18px; }
+  }
+
+  /* ---------- Print: clean light editorial ---------- */
+  @media print {
+    @page { margin:16mm 14mm; }
+    body {
+      --bg:#fff; --bg2:#fff; --surface:#fff; --surface-solid:#fff; --ink:#111; --muted:#333; --faint:#555;
+      --accent:#1d4ed8; --accent2:#1d4ed8; --accent3:#1d4ed8; --line:#d8dbe2; --chip:#f1f3f8;
+      --radius:6px; --glow:none; --display:"Newsreader",Georgia,serif; --nav-bg:#fff;
+      background:#fff; color:#111; font-size:12.5pt;
+    }
+    .ambient, #embers, header.nav, .hero-contours, .route-card, .tabs, .skill-note { display:none !important; }
+    .reveal { opacity:1 !important; transform:none !important; animation:none !important; }
+    .hero { padding:0 0 10px; } .hero-grid { grid-template-columns:1fr; }
+    h1 { font-size:44pt; } h1 .grad { background:none; color:#111; }
+    .eyebrow { font-family:var(--mono); letter-spacing:.14em; }
+    section { padding-top:26px; }
+    .proj, .job-card, .skill-group, .card, .stat, .contact { box-shadow:none; break-inside:avoid; background:#fff; }
+    .proj::before { display:none; }
+    .job { break-inside:avoid; }
+    .skill-group[hidden] { display:block; }
+    a { color:#1d4ed8; text-decoration:none; }
+    .btn { border:1px solid #d8dbe2; background:#fff; color:#111; box-shadow:none; }
+    .btn.primary { background:#fff; color:#111; }
+    .contact { text-align:left; }
+    .contact .eyebrow, .contact .ctas { justify-content:flex-start; }
+    .contact p { margin-left:0; }
+    footer { padding-bottom:0; }
+  }
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="Nenko Ivanov — back to top">
+      <span class="mark" aria-hidden="true">NI</span>
+      <span>Nenko Ivanov<small>Platform Engineer · Sofia</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <svg class="hero-contours" viewBox="0 0 720 520" fill="none" aria-hidden="true">
+      <g stroke="rgba(212,169,78,.35)" stroke-width="1">
+        <path d="M-40 470 C140 400 210 300 360 300 C520 300 560 180 760 130"/>
+        <path d="M-40 510 C160 440 230 340 370 340 C530 340 580 220 760 175"/>
+        <path d="M-40 430 C130 365 200 262 355 262 C515 262 545 145 760 92"/>
+        <path d="M-40 390 C120 330 190 228 350 226 C510 224 535 112 760 55"/>
+        <path d="M60 520 C200 470 270 400 400 395 C540 390 610 300 760 265"/>
+      </g>
+      <path d="M40 452 C200 392 300 300 430 268 C560 236 640 170 712 96"
+            stroke="rgba(232,200,122,.75)" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g fill="#e8c87a">
+        <circle cx="40" cy="452" r="4"/><circle cx="300" cy="302" r="4"/>
+        <circle cx="520" cy="238" r="4"/><circle cx="712" cy="96" r="5"/>
+      </g>
+    </svg>
+
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Sofia Metropolitan Area, Bulgaria</div>
+        <h1>Nenko<br /><span class="grad">Ivanov</span></h1>
+        <p class="role">Senior Platform Engineer <span>· Gameloft Sofia</span></p>
+        <p class="pitch">A seasoned software developer with a deep passion for DevOps. I ship AAA games and
+          automate the pipelines behind them — 6+ years of CI/CD, infrastructure automation and tool
+          development, from Assassin&rsquo;s Creed to Disney Speedstorm and a bank&rsquo;s Kubernetes migration.</p>
+        <div class="ctas">
+          <a class="btn primary" href="mailto:its.nenko@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/nenko-ivanov-79360590/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            LinkedIn</a>
+          <a class="btn" href="https://github.com/vodorod-11" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" transform="scale(.96) translate(.5,.5)"/></svg>
+            GitHub</a>
+          <a class="btn" href="#experience">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+            Experience</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>Now</b> Gameloft Sofia</span>
+          <span><b>Focus</b> CI/CD · Kubernetes · Python</span>
+          <span><b>BG</b> native · <b>EN</b> C1</span>
+        </div>
+      </div>
+
+      <aside class="route-card" aria-label="Career route summary">
+        <div class="rc-head">
+          <span class="rc-title">The route so far</span>
+          <span class="rc-coords">42.70° N, 23.32° E</span>
+        </div>
+        <ol class="route">
+          <li>
+            <span class="stop" aria-hidden="true"></span>
+            <div class="r-when">2018 – 2019</div>
+            <div class="r-where">Enterprise IT</div>
+            <div class="r-what">DXC Technology &amp; Tek Experts — infrastructure &amp; analytics</div>
+          </li>
+          <li>
+            <span class="stop" aria-hidden="true"></span>
+            <div class="r-when">2019 – 2025</div>
+            <div class="r-where">Ubisoft Sofia</div>
+            <div class="r-what">Assassin&rsquo;s Creed Valhalla, Mirage &amp; Shadows</div>
+          </li>
+          <li>
+            <span class="stop" aria-hidden="true"></span>
+            <div class="r-when">2025</div>
+            <div class="r-where">United Bulgarian Bank</div>
+            <div class="r-what">GitLab CI/CD &amp; Kubernetes migration</div>
+          </li>
+          <li class="here">
+            <span class="stop" aria-hidden="true"></span>
+            <div class="r-when">2025 — Present</div>
+            <div class="r-where">Gameloft Sofia</div>
+            <div class="r-what">Senior Platform Engineer · Disney Speedstorm</div>
+          </li>
+        </ol>
+        <div class="rc-foot">
+          <span><b>Current quest</b> Disney Speedstorm</span>
+          <span><b>Party</b> Platform &amp; release engineering</span>
+        </div>
+      </aside>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="num"><span data-count="6">6</span><em>+</em></div>
+        <div class="lab">Years in DevOps, CI/CD &amp; automation</div></div>
+      <div class="stat"><div class="num"><span data-count="5">5</span></div>
+        <div class="lab">AAA game projects — Valhalla, Dawn of Ragnarök, Mirage, Shadows, Speedstorm</div></div>
+      <div class="stat"><div class="num"><span data-count="7">7</span></div>
+        <div class="lab">Roles across games, banking &amp; enterprise IT since 2018</div></div>
+      <div class="stat"><div class="num" style="font-size:clamp(24px,3vw,34px);padding-top:8px">CI/CD<em>·</em>K8s<em>·</em>Py</div>
+        <div class="lab">Core focus: pipelines, Kubernetes, Python tooling</div></div>
+    </div>
+  </div>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <div class="reveal">
+      <div class="eyebrow">Chapter I · Selected work</div>
+      <div class="sec-head"><h2 id="projects-h">Featured projects</h2></div>
+      <p class="sec-sub">Release engineering, tools development and cloud migration — the work behind the titles.</p>
+      <hr class="sec-rule" />
+    </div>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <div class="p-kicker">Release Engineering · Current role</div>
+        <h3>Disney Speedstorm</h3>
+        <div class="p-org">Gameloft Sofia — Senior Platform Engineer</div>
+        <p>Updated the Python CI library to produce a game version for the Chinese release, automated build machine configuration with an AWX Ansible server, and improved compilation by introducing SN-DBS redistributed compilation into the flow.</p>
+        <div class="tags"><span class="tag">Python CI</span><span class="tag">AWX / Ansible</span><span class="tag">SN-DBS</span><span class="tag">Build automation</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="p-kicker">Tools Development</div>
+        <h3>Assassin&rsquo;s Creed Shadows — Anvil</h3>
+        <div class="p-org">Ubisoft Sofia — Junior Tools Developer</div>
+        <p>Developed internal production tools for enhanced efficiency, maintained and optimized asset pipelines and editors, and collaborated across teams to meet production-specific needs on the Anvil engine.</p>
+        <div class="tags"><span class="tag">Production tools</span><span class="tag">Asset pipelines</span><span class="tag">Editors</span><span class="tag">Anvil</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="p-kicker">CI/CD &amp; Infrastructure</div>
+        <h3>Assassin&rsquo;s Creed Mirage + Valhalla</h3>
+        <div class="p-org">Ubisoft Sofia — DevOps Engineer</div>
+        <p>Managed CI/CD pipelines and infrastructure automation across Mirage and Valhalla — Dawn of Ragnarök. Containerized environments with Docker and scripted automation in Bash, PowerShell and C#.</p>
+        <div class="tags"><span class="tag">CI/CD</span><span class="tag">Docker</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">C#</span></div>
+      </article>
+      <article class="proj reveal">
+        <div class="p-kicker">Cloud Migration · Banking</div>
+        <h3>Kubernetes Migration at UBB</h3>
+        <div class="p-org">United Bulgarian Bank — DevOps Engineer</div>
+        <p>Created a new GitLab CI/CD pipeline for the online banking team, migrated parts of the existing OKD pipelines to a new Kubernetes environment, and supported development teams through the migration.</p>
+        <div class="tags"><span class="tag">GitLab CI/CD</span><span class="tag">Kubernetes</span><span class="tag">OKD</span><span class="tag">Migration support</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="exp-h">
+    <div class="reveal">
+      <div class="eyebrow">Chapter II · The journey so far</div>
+      <div class="sec-head"><h2 id="exp-h">The quest log</h2></div>
+      <p class="sec-sub">A seasoned software developer with a deep passion for DevOps: 6+ years of CI/CD pipelines, infrastructure automation and tool development, with a track record of cross-functional collaboration, system optimization and making releases boringly reliable.</p>
+      <hr class="sec-rule" />
+    </div>
+    <ol class="timeline">
+      <li class="job current reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>Senior Platform Engineer</h3><span class="now-badge">Current</span><span class="when">July 2025 – present</span></div>
+          <div class="org">Gameloft Sofia</div>
+          <div class="project">Project: <b>Disney Speedstorm</b></div>
+          <ul>
+            <li>Updated the Python CI library to produce a game version for the Chinese release.</li>
+            <li>Automated build machine configuration using AWX Ansible server.</li>
+            <li>Improved code compilation by introducing SN-DBS redistributed compilation to the flow.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>DevOps Engineer</h3><span class="when">Apr 2025 – July 2025</span></div>
+          <div class="org">United Bulgarian Bank, Sofia</div>
+          <ul>
+            <li>Created new GitLab CI/CD pipeline for the online banking team.</li>
+            <li>Migrated parts of the existing OKD pipelines to a new Kubernetes environment.</li>
+            <li>Provided support for development teams during migration.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>Junior Tools Developer</h3><span class="when">Jun 2024 – Mar 2025</span></div>
+          <div class="org">Ubisoft Sofia</div>
+          <div class="project">Project: <b>Anvil – Assassin&rsquo;s Creed Shadows</b></div>
+          <ul>
+            <li>Developed internal production tools for enhanced efficiency.</li>
+            <li>Maintained and optimized asset pipelines and editors.</li>
+            <li>Collaborated across teams to meet production-specific needs.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>DevOps Engineer</h3><span class="when">Apr 2021 – Jun 2024</span></div>
+          <div class="org">Ubisoft Sofia</div>
+          <div class="project">Project: <b>Assassin&rsquo;s Creed Valhalla – Dawn of Ragnarök, Assassin&rsquo;s Creed Mirage</b></div>
+          <ul>
+            <li>Managed CI/CD pipelines and infrastructure automation.</li>
+            <li>Containerized environments using Docker; optimized system deployment.</li>
+            <li>Scripted automation with Bash, PowerShell, and C#.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>Junior DevOps Engineer</h3><span class="when">May 2019 – Apr 2021</span></div>
+          <div class="org">Ubisoft Sofia</div>
+          <div class="project">Project: <b>Assassin&rsquo;s Creed Valhalla</b></div>
+          <ul>
+            <li>Built automated build systems and maintained CI/CD environments.</li>
+            <li>Supported data organization and source control workflows.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>Vertica Analytics Engineer</h3><span class="when">Apr 2018 – Apr 2019</span></div>
+          <div class="org">Tek Experts, Sofia</div>
+          <ul>
+            <li>Resolved database performance issues and supported global clients.</li>
+            <li>Implemented query optimizations for better performance.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job reveal">
+        <span class="node" aria-hidden="true"></span>
+        <div class="job-card">
+          <div class="job-top"><h3>Batch and Scheduling Support Engineer</h3><span class="when">Jan 2018 – Jun 2018</span></div>
+          <div class="org">DXC Technology, Sofia</div>
+          <ul>
+            <li>Managed workload automation and scheduling tools.</li>
+            <li>Provided L1/L2 infrastructure support.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="reveal">
+      <div class="eyebrow">Chapter III · Toolbox</div>
+      <div class="sec-head"><h2 id="skills-h">Skills</h2></div>
+      <p class="sec-sub">Filter by area — drawn from LinkedIn, the CV and the roles above.</p>
+      <hr class="sec-rule" />
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter skills by category">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">All skills</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="programming">Programming</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="devops">DevOps Tools</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="systems">Systems &amp; Automation</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="languages">Languages</button>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal" data-group="programming">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>Programming</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">C#</span><span class="tag">Bash</span><span class="tag">PowerShell</span><span class="tag">Lua</span></div>
+      </div>
+      <div class="skill-group reveal" data-group="devops">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.2 8.2 10.4 15.8M17.8 8.2l-4.2 7.6"/></svg></span>DevOps Tools</h3>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">GitLab CI/CD</span><span class="tag">TeamCity</span><span class="tag">Jenkins</span><span class="tag">Azure</span><span class="tag">Prometheus</span><span class="tag">Grafana</span></div>
+      </div>
+      <div class="skill-group reveal" data-group="systems">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>Systems &amp; Automation</h3>
+        <div class="tags"><span class="tag">Linux</span><span class="tag">Windows Server</span><span class="tag">AWX / Ansible</span><span class="tag">OKD</span><span class="tag">SN-DBS redistributed compilation</span><span class="tag">Asset pipelines</span><span class="tag">Source control workflows</span></div>
+      </div>
+      <div class="skill-group reveal" data-group="languages">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Languages</h3>
+        <div class="tags"><span class="tag">Bulgarian (native)</span><span class="tag">English (C1)</span><span class="tag">Korean (elementary)</span><span class="tag">German (A1)</span></div>
+      </div>
+    </div>
+    <p class="skill-note">// interests: DevOps automation · software development · CI/CD optimization · cloud platforms · Python programming</p>
+  </section>
+
+  <section id="education" aria-labelledby="edu-h">
+    <div class="reveal">
+      <div class="eyebrow">Chapter IV · Background</div>
+      <div class="sec-head"><h2 id="edu-h">Education, certifications &amp; languages</h2></div>
+      <hr class="sec-rule" />
+    </div>
+    <div class="edu-grid">
+      <div>
+        <div class="card reveal">
+          <h3>Education</h3>
+          <div class="edu-item">
+            <div class="e-title">Bachelor&rsquo;s Degree</div>
+            <div class="e-sub">Sofia University St. Kliment Ohridski</div>
+            <div class="e-when">Jan 2014 – Jan 2018</div>
+          </div>
+          <div class="edu-item">
+            <div class="e-title">DevOps Engineering</div>
+            <div class="e-sub">Software University</div>
+            <div class="e-when">2018 – 2019</div>
+          </div>
+        </div>
+        <div class="card reveal" style="margin-top:16px">
+          <h3>Certifications</h3>
+          <div class="edu-item">
+            <div class="e-title">C++ Fundamentals: Game Programming for Beginners</div>
+            <div class="e-sub">Udemy</div>
+            <div class="e-when">Apr 2023</div>
+          </div>
+          <div class="edu-item">
+            <div class="e-title">The Complete Python Developer</div>
+            <div class="e-sub">Udemy</div>
+            <div class="e-when">Jan 2022</div>
+          </div>
+          <div class="edu-item">
+            <div class="e-title">DevOps Fundamentals</div>
+            <div class="e-sub">Software University</div>
+          </div>
+          <div class="edu-item">
+            <div class="e-title">DevOps Basics</div>
+            <div class="e-sub">Software University</div>
+          </div>
+          <div class="edu-item">
+            <div class="e-title">Linux Administration</div>
+            <div class="e-sub">Swift Academy</div>
+            <div class="e-when">2017</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card reveal">
+          <h3>Languages</h3>
+          <div class="lang">
+            <div class="lang-top"><b>Bulgarian</b><span>Native</span></div>
+            <div class="lang-bar" role="img" aria-label="Bulgarian proficiency native"><i style="width:100%"></i></div>
+          </div>
+          <div class="lang">
+            <div class="lang-top"><b>English</b><span>C1 · professional working</span></div>
+            <div class="lang-bar" role="img" aria-label="English proficiency C1, professional working"><i style="width:83%"></i></div>
+          </div>
+          <div class="lang">
+            <div class="lang-top"><b>Korean</b><span>Elementary</span></div>
+            <div class="lang-bar" role="img" aria-label="Korean proficiency elementary"><i style="width:25%"></i></div>
+          </div>
+          <div class="lang">
+            <div class="lang-top"><b>German</b><span>A1 · beginner</span></div>
+            <div class="lang-bar" role="img" aria-label="German proficiency A1"><i style="width:17%"></i></div>
+          </div>
+        </div>
+        <div class="card reveal" style="margin-top:16px">
+          <h3>Interests</h3>
+          <div class="interests">
+            <span class="tag">DevOps Automation</span><span class="tag">Software Development</span>
+            <span class="tag">CI/CD Optimization</span><span class="tag">Cloud Platforms</span>
+            <span class="tag">Python Programming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact reveal" id="contact">
+    <div class="eyebrow">Next release: your team?</div>
+    <h2>Let&rsquo;s automate<br />something great.</h2>
+    <p>Based in the Sofia Metropolitan Area, Bulgaria. The fastest way to reach me is email — or connect on LinkedIn and see the code on GitHub.</p>
+    <div class="ctas">
+      <a class="btn primary" href="mailto:its.nenko@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        its.nenko@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/nenko-ivanov-79360590/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        LinkedIn</a>
+      <a class="btn" href="https://github.com/vodorod-11" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" transform="scale(.96) translate(.5,.5)"/></svg>
+        GitHub</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© <span id="year">2026</span> Nenko Ivanov · Sofia Metropolitan Area, Bulgaria</span>
+    <span>
+      <a href="mailto:its.nenko@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/nenko-ivanov-79360590/" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+      <a href="https://github.com/vodorod-11" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  /* Skill filter */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tabs button[data-filter]"));
+  var groups = Array.prototype.slice.call(document.querySelectorAll(".skill-group[data-group]"));
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var f = tab.getAttribute("data-filter");
+      tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+      groups.forEach(function (g) {
+        var show = f === "all" || g.getAttribute("data-group") === f;
+        g.hidden = !show;
+        if (show) g.classList.add("in");
+      });
+    });
+  });
+
+  /* Reveal on scroll (content is visible by default without JS) */
+  var reveals = document.querySelectorAll(".reveal");
+  if (REDUCED || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Stat counters */
+  document.querySelectorAll("[data-count]").forEach(function (el) {
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (REDUCED || isNaN(target)) { el.textContent = String(target); return; }
+    var start = null, dur = 1200;
+    el.textContent = "0";
+    setTimeout(function () {
+      function tick(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }, 350);
+  });
+
+  /* Ember particles — subtle, gold, respects reduced motion */
+  if (!REDUCED) {
+    var canvas = document.getElementById("embers");
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, parts = [], raf = 0;
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    function spawn(anywhere) {
+      return {
+        x: Math.random() * W,
+        y: anywhere ? Math.random() * H : H + 6,
+        r: 0.8 + Math.random() * 1.9,
+        vy: -(0.18 + Math.random() * 0.45),
+        vx: (Math.random() - 0.5) * 0.22,
+        a: 0.12 + Math.random() * 0.4,
+        ph: Math.random() * Math.PI * 2
+      };
+    }
+    function frame(t) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(t / 1600 + p.ph) * 0.12;
+        if (p.y < -8 || p.x < -8 || p.x > W + 8) parts[i] = p = spawn(false);
+        var tw = 0.65 + 0.35 * Math.sin(t / 700 + p.ph);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(232,200,122," + (p.a * tw).toFixed(3) + ")";
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    resize();
+    var count = Math.min(46, Math.max(18, Math.floor(window.innerWidth / 32)));
+    for (var i = 0; i < count; i++) parts.push(spawn(true));
+    raf = requestAnimationFrame(frame);
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) cancelAnimationFrame(raf);
+      else raf = requestAnimationFrame(frame);
+    });
+  }
+})();
+</script>
+</body>
+</html>
