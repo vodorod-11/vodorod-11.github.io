@@ -1,36 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
 import { stats } from '../data';
+import { useCountUp } from '../hooks/useCountUp';
 
 function Counter({ target }: { target: number }) {
-  const [value, setValue] = useState(target);
-  const started = useRef(false);
-
-  useEffect(() => {
-    if (started.current) return;
-    started.current = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setValue(target);
-      return;
-    }
-    setValue(0);
-    let raf = 0;
-    const timer = window.setTimeout(() => {
-      let start: number | null = null;
-      const dur = 1200;
-      const tick = (ts: number) => {
-        if (!start) start = ts;
-        const p = Math.min(1, (ts - start) / dur);
-        setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, 350);
-    return () => {
-      window.clearTimeout(timer);
-      cancelAnimationFrame(raf);
-    };
-  }, [target]);
-
+  const value = useCountUp(target);
   return <span>{value}</span>;
 }
 
