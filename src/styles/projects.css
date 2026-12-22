@@ -1,0 +1,67 @@
+/* ---------- Projects ---------- */
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
+.proj {
+  display:flex; flex-direction:column; height:100%;
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  padding:26px; position:relative; overflow:hidden; cursor:pointer;
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.proj.open { border-color:var(--accent); box-shadow:var(--glow); }
+.proj.open:hover { transform:none; }
+.proj-toggle {
+  display:flex; align-items:center; gap:10px; width:100%; margin-top:auto; padding:13px 2px 0;
+  font:inherit; font-family:var(--mono); font-size:12px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--accent);
+  background:transparent; border:0; border-top:1px solid var(--line); cursor:pointer; text-align:left;
+  transition:color .25s ease;
+}
+.proj-toggle:hover { color:var(--accent2); }
+.proj-toggle .chev {
+  margin-left:auto; flex:none; width:26px; height:26px; border-radius:50%;
+  border:1px solid var(--line); display:grid; place-items:center; color:var(--accent2);
+  transition:transform .4s cubic-bezier(.2,.7,.2,1), background .25s ease, border-color .25s ease;
+}
+.proj-toggle .chev svg { width:14px; height:14px; }
+.proj-toggle:hover .chev { background:var(--chip); border-color:var(--accent); }
+.proj.open .proj-toggle .chev { transform:rotate(180deg); background:var(--accent); color:#1c1206; border-color:transparent; }
+.proj-more { display:grid; grid-template-rows:1fr; visibility:visible; flex:none; min-height:0; margin-bottom:20px; transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+.proj-more > .proj-more-inner { overflow:hidden; min-height:0; }
+.proj.collapsed .proj-more { grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1), visibility 0s .55s; }
+.proj-fig { margin:20px 0 0; }
+.proj-fig img {
+  display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
+  border-radius:8px; border:1px solid rgba(212,169,78,.45);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+}
+.proj-fig figcaption { font-family:var(--mono); font-size:11px; color:var(--faint); margin-top:8px; letter-spacing:.03em; }
+.proj-figs { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:20px; }
+.proj-figs .proj-fig { margin-top:0; }
+.proj-art {
+  margin-top:20px; border:1px solid rgba(212,169,78,.45); border-radius:8px;
+  background:linear-gradient(160deg, rgba(212,169,78,.12), rgba(0,0,0,.32) 70%);
+  padding:18px 14px 12px;
+}
+.proj-art svg { display:block; width:100%; height:auto; }
+.proj-art figcaption { font-family:var(--mono); font-size:11px; color:var(--faint); margin-top:8px; letter-spacing:.03em; }
+.p-rows { margin:18px 0 2px; }
+.p-row { display:grid; grid-template-columns:104px 1fr; gap:6px 16px; padding:11px 0; border-top:1px solid var(--line); }
+.p-row dt {
+  font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--accent); padding-top:3px;
+}
+.p-row dd { margin:0; color:var(--muted); font-size:15px; }
+.p-row dd b { color:var(--ink); font-weight:700; }
+.proj::before {
+  content:""; position:absolute; inset:0 0 auto 0; height:3px;
+  background:linear-gradient(90deg,var(--accent2),var(--accent3)); opacity:.9;
+}
+.proj:hover { transform:translateY(-4px); border-color:var(--accent); box-shadow:var(--glow); }
+.proj .p-kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+.proj h3 { font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.02em; margin:9px 0 0; line-height:1.25; }
+.proj .p-org { color:var(--faint); font-size:14px; font-weight:600; margin-top:5px; }
+.proj p { color:var(--muted); font-size:15.5px; margin:13px 0 0; }
+.tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; }
+.tag {
+  font-family:var(--mono); font-size:12px; font-weight:500; color:var(--muted);
+  background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:4px 11px;
+}
