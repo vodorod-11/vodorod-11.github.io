@@ -1,0 +1,32 @@
+/* ---------- Print: clean light editorial ---------- */
+@media print {
+  @page { margin:16mm 14mm; }
+  body {
+    --bg:#fff; --bg2:#fff; --surface:#fff; --surface-solid:#fff; --ink:#111; --muted:#333; --faint:#555;
+    --accent:#1d4ed8; --accent2:#1d4ed8; --accent3:#1d4ed8; --line:#d8dbe2; --chip:#f1f3f8;
+    --radius:6px; --glow:none; --display:"Newsreader",Georgia,serif; --nav-bg:#fff;
+    background:#fff; color:#111; font-size:12.5pt;
+  }
+  .ambient, #embers, header.nav, .hero-contours, .route-card, .tabs, .skill-note, .proj-toggle,
+  .quest-nav, .quest-expand-all, .job-toggle, .timeline-fill { display:none !important; }
+  .quest-layout { grid-template-columns:1fr; }
+  .proj.collapsed .proj-more, .job.collapsed .job-more { grid-template-rows:1fr; visibility:visible; }
+  .proj-fig img { box-shadow:none; max-height:62mm; }
+  .proj { cursor:default; }
+  .reveal { opacity:1 !important; transform:none !important; animation:none !important; }
+  .hero { padding:0 0 10px; } .hero-grid { grid-template-columns:1fr; }
+  h1 { font-size:44pt; } h1 .grad { background:none; color:#111; }
+  .eyebrow { font-family:var(--mono); letter-spacing:.14em; }
+  section { padding-top:26px; }
+  .proj, .job-card, .skill-group, .card, .stat, .contact { box-shadow:none; break-inside:avoid; background:#fff; }
+  .proj::before { display:none; }
+  .job { break-inside:avoid; }
+  .skill-group[hidden] { display:block; }
+  a { color:#1d4ed8; text-decoration:none; }
+  .btn { border:1px solid #d8dbe2; background:#fff; color:#111; box-shadow:none; }
+  .btn.primary { background:#fff; color:#111; }
+  .contact { text-align:left; }
+  .contact .eyebrow, .contact .ctas { justify-content:flex-start; }
+  .contact p { margin-left:0; }
+  footer { padding-bottom:0; }
+}
