@@ -12,8 +12,8 @@ Live at **https://vodorod-11.github.io/**
 
 - [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - [Vite](https://vite.dev/) for dev server and builds
-- Plain CSS (`src/styles.css`) — no CSS framework
-- Content lives as typed data in `src/data.ts`
+- Plain CSS split by section under `src/styles/` — no CSS framework
+- Content lives as typed data under `src/data/`, shapes in `src/types/`
 
 ## Local development
 
@@ -43,11 +43,31 @@ public/
   assets/                   game screenshots
 src/
   main.tsx                  React entry
-  App.tsx                   page composition + shared interactions
-  data.ts                   all site content as typed data
-  styles.css                Cinematic Quest theme, print + reduced-motion
+  App.tsx                   page composition only
+  data.ts                   thin re-export barrel (imports stay stable)
+  data/                     content, one module per domain
+    profile.ts              contact links, route stops, stats
+    projects.ts             featured projects + quest briefings
+    roles.ts                quest-log experience timeline
+    skills.ts               skill groups + interests
+    background.ts           education, certifications, languages
+    index.ts                barrel
+  types/
+    index.ts                shared content interfaces
+  hooks/
+    useQuestFlash.ts        route-stop scroll + quest-log flash, deep links
+    useReveal.ts            reveal-on-scroll
+    useCountUp.ts           animated stat counters
+  lib/
+    motion.ts               prefers-reduced-motion helper
+  styles.css                aggregator (@imports in cascade order)
+  styles/                   base, hero, projects, questlog, skills,
+                            background, footer, responsive, print
   components/
     Nav.tsx  Hero.tsx  RouteCard.tsx  Stats.tsx
     FeaturedProjects.tsx  QuestLog.tsx  Skills.tsx
     Background.tsx  Footer.tsx  Embers.tsx  icons.tsx
 ```
+
+Edit content in `src/data/*`, styling in `src/styles/*`, behaviour in
+`src/hooks/*` — components only render.

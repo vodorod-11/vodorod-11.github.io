@@ -1,0 +1,7 @@
+# Tell GitHub Linguist what this project actually is:
+# a React + TypeScript app with a thin HTML shell.
+*.ts linguist-detectable=true
+*.tsx linguist-detectable=true
+*.css linguist-detectable=true
+index.html linguist-generated=true
+package-lock.json linguist-generated=true
