@@ -1,0 +1,71 @@
+/* ---------- Wide screens: sticky profile rail + multi-column content ----------
+   From 1400px wide (and tall enough for the rail to fit) the hero becomes a
+   rail pinned on the left — name, pitch, contact, career route — while the
+   stats and every section scroll in the column(s) beside it. Below that the
+   single-column layout in the other partials applies unchanged. */
+@media screen and (min-width: 1400px) and (min-height: 900px) {
+  .wrap { max-width:min(2080px, 94vw); }
+  main.wrap {
+    display:grid; grid-template-columns:minmax(380px, 430px) minmax(0, 1fr);
+    column-gap:clamp(44px, 4.2vw, 96px); align-items:start;
+  }
+  main.wrap > * { grid-column:2; min-width:0; }
+  /* The hero wrapper dissolves so its parts can sit in different columns. */
+  .hero { display:contents; }
+  .hero-contours { display:none; }
+  .hero-grid {
+    grid-column:1; grid-row:1 / span 12; align-self:start; min-width:0;
+    position:sticky; top:67px; display:flex; flex-direction:column; gap:22px;
+    padding:clamp(20px, 3.2vh, 44px) 0 20px;
+  }
+  h1 { font-size:clamp(50px, 3.3vw, 68px); margin:14px 0 4px; }
+  .role { font-size:20px; margin-top:8px; }
+  .pitch { font-size:16.5px; margin-top:12px; }
+  .hero .ctas { margin-top:20px; gap:9px; }
+  .hero .btn { padding:10px 16px; font-size:14.5px; }
+  /* The header already links to Experience; the rail keeps the contact buttons. */
+  .hero .ctas .btn[href="#experience"], .hero-meta { display:none; }
+  .route-card { padding:18px 20px 14px; }
+  .route-card .rc-head { padding-bottom:12px; }
+  .route-stop { padding-top:8px; padding-bottom:8px; }
+  .route .stop { top:13px; }
+  .route-card .rc-hint, .route-card .rc-foot { display:none; }
+  .stats { grid-column:2; min-width:0; margin-top:clamp(24px, 3.6vh, 48px); }
+  #projects { padding-top:clamp(36px, 4.4vh, 60px); }
+}
+
+/* Narrower end of the range: the content column fits two stats per row. */
+@media screen and (min-width: 1400px) and (max-width: 1649px) and (min-height: 900px) {
+  .stats { grid-template-columns:repeat(2, 1fr); }
+}
+
+/* 1080p-height screens: a tighter rail, with scrolling as a safety net. */
+@media screen and (min-width: 1400px) and (min-height: 900px) and (max-height: 1019px) {
+  .hero-grid {
+    gap:16px; padding-top:16px; padding-bottom:12px;
+    max-height:calc(100vh - 67px); overflow-y:auto; scrollbar-width:none;
+  }
+  .hero-grid::-webkit-scrollbar { display:none; }
+  h1 { font-size:clamp(44px, 2.9vw, 54px); margin-top:10px; }
+  .pitch { font-size:16px; margin-top:10px; }
+  .hero .ctas { margin-top:16px; }
+  .route-stop { padding-top:6px; padding-bottom:6px; }
+  .route .stop { top:11px; }
+}
+
+/* Very wide screens: three projects across, experience beside skills + education. */
+@media screen and (min-width: 2100px) and (min-height: 900px) {
+  main.wrap { grid-template-columns:minmax(400px, 440px) minmax(0, 1.35fr) minmax(0, 1fr); }
+  main.wrap > *, .stats { grid-column:2 / -1; }
+  .hero-grid { grid-column:1; }
+  #experience { grid-column:2; grid-row:span 2; }
+  #skills, #education { grid-column:3; }
+  .proj-grid { grid-template-columns:repeat(3, 1fr); }
+  .proj-grid > .proj:first-child { grid-column:auto; }
+  /* Keep the last row full: the first card absorbs the spare cells. */
+  .proj-grid > .proj:first-child:nth-last-child(3n+2) { grid-column:span 2; }
+  .proj-grid > .proj:first-child:nth-last-child(3n+1) { grid-column:1 / -1; }
+  .quest-layout { grid-template-columns:minmax(0, 1fr); }
+  .quest-nav { display:none; }
+  .skill-groups, .edu-grid { grid-template-columns:1fr; }
+}

@@ -86,7 +86,8 @@ src/
     motion.ts               prefers-reduced-motion helper
   styles.css                aggregator (@imports in cascade order)
   styles/                   base, hero, projects, questlog, skills,
-                            background, footer, responsive, print
+                            background, footer, responsive, wide
+                            (sticky profile rail from 1400px), print
   components/
     Nav.tsx  Hero.tsx  RouteCard.tsx  Stats.tsx
     FeaturedProjects.tsx  QuestLog.tsx  Skills.tsx
