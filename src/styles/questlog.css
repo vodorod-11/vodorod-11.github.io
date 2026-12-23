@@ -8,7 +8,9 @@
 }
 .quest-expand-all:hover { color:var(--accent2); border-color:var(--accent); }
 
-.timeline { position:relative; margin:6px 0 0; padding:0; list-style:none; }
+/* The wrapper holds the scroll-driven fill so the <ol> contains only <li>s. */
+.timeline-wrap { position:relative; margin:6px 0 0; min-width:0; }
+.timeline { position:relative; margin:0; padding:0; list-style:none; }
 .timeline::before {
   content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px;
   background:repeating-linear-gradient(180deg,var(--accent) 0 7px,transparent 7px 15px); opacity:.4;

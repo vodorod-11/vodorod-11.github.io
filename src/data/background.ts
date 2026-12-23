@@ -5,12 +5,7 @@ export const education: EducationItem[] = [
   {
     title: 'Bachelor’s Degree',
     sub: 'Sofia University St. Kliment Ohridski',
-    when: 'Jan 2014 – Jan 2018',
-  },
-  {
-    title: 'DevOps Engineering',
-    sub: 'Software University',
-    when: '2018 – 2019',
+    when: '2014 – 2018',
   },
 ];
 
@@ -21,9 +16,12 @@ export const certifications: EducationItem[] = [
     when: 'Apr 2023',
   },
   { title: 'The Complete Python Developer', sub: 'Udemy', when: 'Jan 2022' },
-  { title: 'DevOps Fundamentals', sub: 'Software University' },
-  { title: 'DevOps Basics', sub: 'Software University' },
-  { title: 'Linux Administration', sub: 'Swift Academy', when: '2017' },
+  {
+    title: 'DevOps Engineering (DevOps Fundamentals & DevOps Basics)',
+    sub: 'Software University',
+    when: '2018 – 2019',
+  },
+  { title: 'Linux System Administration', sub: 'Swift Academy', when: '2017' },
 ];
 
 export const languages: Language[] = [

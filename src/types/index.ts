@@ -81,3 +81,14 @@ export interface Language {
   percent: number;
   ariaLabel: string;
 }
+
+/** A personal / open-source project shown under the featured projects. */
+export interface SideProject {
+  id: string;
+  kicker: string;
+  title: string;
+  summary: string;
+  tags: string[];
+  /** Public repository URL. */
+  href: string;
+}

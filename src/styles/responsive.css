@@ -25,9 +25,22 @@
   .route-card { max-width:560px; }
   .stats { grid-template-columns:repeat(2,1fr); }
   .proj-grid, .skill-groups, .edu-grid { grid-template-columns:1fr; }
-  nav.links { order:3; width:100%; margin-left:0; }
-  section { scroll-margin-top:132px; }
-  .job { scroll-margin-top:166px; }
+  /* One-row header: the section links scroll sideways instead of wrapping
+     to a second row, so the sticky bar stays ~60px tall on phones. The
+     right-edge fade sits over the nav's own padding, so it only ever
+     dims a link that is actually cut off. */
+  .nav-inner { flex-wrap:nowrap; gap:12px; }
+  .brand { flex:none; }
+  nav.links {
+    flex:1 1 auto; min-width:0; flex-wrap:nowrap; overflow-x:auto;
+    margin-left:0; margin-right:-16px; padding-right:16px;
+    scrollbar-width:none; overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);
+    mask-image:linear-gradient(90deg,#000 calc(100% - 16px),transparent);
+  }
+  nav.links::-webkit-scrollbar { display:none; }
+  nav.links a { flex:none; white-space:nowrap; outline-offset:-3px; }
+  nav.links a:first-child { margin-left:auto; }
 }
 @media (max-width: 540px) {
   body { font-size:16px; }
@@ -35,7 +48,10 @@
   .stat { padding:16px; }
   .job { padding-left:40px; }
   .job .when { margin-left:0; width:100%; }
-  .brand small { display:none; }
+  .brand-text { display:none; }
+  nav.links a { font-size:13.5px; padding:9px 6px; }
+  /* Four links fit beside the mark on a phone; Education is one scroll away. */
+  nav.links a[href="#education"] { display:none; }
   .ctas .btn { flex:1 1 auto; justify-content:center; }
   .route-card { padding:22px 20px 18px; }
 }

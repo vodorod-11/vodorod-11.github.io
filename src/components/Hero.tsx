@@ -46,7 +46,7 @@ export default function Hero({ onSelectStop }: HeroProps) {
           </p>
           <p className="pitch">
             A seasoned software developer with a deep passion for DevOps. I ship
-            AAA games and automate the pipelines behind them — 6+ years of CI/CD,
+            AAA games and automate the pipelines behind them — 7+ years of CI/CD,
             infrastructure automation and tool development, from Assassin’s Creed
             to Disney Speedstorm and a bank’s Kubernetes migration.
           </p>

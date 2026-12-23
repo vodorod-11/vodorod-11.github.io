@@ -45,7 +45,7 @@ export const routeStops: RouteStop[] = [
 ];
 
 export const stats: Stat[] = [
-  { count: 6, suffix: '+', label: 'Years in DevOps, CI/CD & automation' },
+  { count: 7, suffix: '+', label: 'Years in DevOps, CI/CD & automation' },
   {
     count: 5,
     label:

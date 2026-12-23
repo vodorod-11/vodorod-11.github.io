@@ -182,28 +182,29 @@ export default function QuestLog({
           </button>
         </div>
         <p className="sec-sub">
-          A seasoned software developer with a deep passion for DevOps: 6+
-          years of CI/CD pipelines, infrastructure automation and tool
-          development, with a track record of cross-functional collaboration,
-          system optimization and making releases boringly reliable. Open a
-          quest to read its details.
+          {roles.length} roles since 2018, newest first — enterprise IT support,
+          three roles at Ubisoft Sofia, banking and now Gameloft, all in
+          service of making releases boringly reliable. Open a quest to read
+          its details.
         </p>
         <hr className="sec-rule" />
       </div>
       <div className="quest-layout">
-        <ol className="timeline" ref={timelineRef}>
+        <div className="timeline-wrap">
+          <ol className="timeline" ref={timelineRef}>
+            {roles.map((role) => (
+              <JobCard
+                key={role.id}
+                role={role}
+                open={expandedIds.has(role.id)}
+                lit={litIds.has(role.id)}
+                flashed={flashedIds.has(role.id)}
+                onToggle={() => onToggleJob(role.id)}
+              />
+            ))}
+          </ol>
           <span className="timeline-fill" ref={fillRef} aria-hidden="true" />
-          {roles.map((role) => (
-            <JobCard
-              key={role.id}
-              role={role}
-              open={expandedIds.has(role.id)}
-              lit={litIds.has(role.id)}
-              flashed={flashedIds.has(role.id)}
-              onToggle={() => onToggleJob(role.id)}
-            />
-          ))}
-        </ol>
+        </div>
         <nav className="quest-nav" aria-label="Quest log stops">
           <div className="quest-nav-title">Stops</div>
           <ol>

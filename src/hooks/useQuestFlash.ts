@@ -21,7 +21,7 @@ export function useQuestFlash() {
       window.location.hash.startsWith('#job-')
     ) {
       initial.add(window.location.hash.slice(1));
-    } 
+    }
     return initial;
   });
   const flashTimer = useRef<number | undefined>(undefined);
@@ -84,7 +84,7 @@ export function useQuestFlash() {
         );
         if (window.history?.replaceState) {
           window.history.replaceState(null, '', `#${ids[0]}`);
-        } 
+        }
       });
     },
     [expandJobs, flashJobs],
@@ -95,7 +95,7 @@ export function useQuestFlash() {
   useEffect(() => {
     if (window.location.hash.startsWith('#job-')) {
       flashJobs([window.location.hash.slice(1)]);
-    } 
+    }
   }, [flashJobs]);
 
   return {
@@ -105,4 +105,4 @@ export function useQuestFlash() {
     setAllExpanded,
     selectStop,
   };
-} 
+}

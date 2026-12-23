@@ -8,8 +8,8 @@ export const projects: Project[] = [
     title: 'Disney Speedstorm',
     org: 'Gameloft Sofia — Senior Platform Engineer',
     summary:
-      'Updated the Python CI library to produce a game version for the Chinese release, automated build machine configuration with an AWX Ansible server, and improved compilation by introducing SN-DBS redistributed compilation into the flow.',
-    tags: ['Python CI', 'AWX / Ansible', 'SN-DBS', 'Build automation'],
+      'Cut compile times by almost 60% by bringing SN-DBS redistributed compilation into the build flow, and automated build-host setup for the Barcelona studio with AWX — one machine used to take 3 hours by hand; the whole fleet of 80 hosts now deploys in 30 minutes.',
+    tags: ['SN-DBS', 'AWX / Ansible', 'Build automation'],
     figures: [
       {
         src: '/assets/speedstorm.jpg',
@@ -19,25 +19,29 @@ export const projects: Project[] = [
     ],
     rows: [
       {
-        label: 'What I did',
+        label: 'Impact',
         segments: [
-          { text: 'Extended the ' },
-          { text: 'Python CI library', bold: true },
+          { text: 'Compile time down by ' },
+          { text: 'almost 60%', bold: true },
+          { text: ' with SN-DBS. Setting up a single build machine took ' },
+          { text: '3 hours', bold: true },
           {
-            text: ' so the pipeline produces a dedicated game version for the Chinese release; automated build-machine configuration through an ',
+            text: ' by hand; AWX now deploys the Barcelona studio’s whole fleet of ',
           },
-          { text: 'AWX Ansible server', bold: true },
-          { text: ' instead of manual setup; and brought ' },
-          { text: 'SN-DBS redistributed compilation', bold: true },
-          { text: ' into the compile flow to improve code compilation.' },
+          { text: '80 hosts in 30 minutes', bold: true },
+          { text: '.' },
         ],
       },
       {
-        label: 'Tech',
+        label: 'What I did',
         segments: [
+          { text: 'Brought ' },
+          { text: 'SN-DBS redistributed compilation', bold: true },
           {
-            text: 'Python CI library · AWX / Ansible · SN-DBS redistributed compilation · build automation',
+            text: ' into the compile flow, and replaced manual build-machine setup with an ',
           },
+          { text: 'AWX Ansible server', bold: true },
+          { text: '.' },
         ],
       },
       {
@@ -51,48 +55,55 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'proj-shadows',
-    kicker: 'Tools Development',
-    title: 'Assassin’s Creed Shadows — Anvil',
-    org: 'Ubisoft Sofia — Junior Tools Developer',
+    id: 'proj-sofia-platform',
+    kicker: 'Platform Engineering · Current role',
+    title: 'Sofia Studio Build Platform',
+    org: 'Gameloft Sofia — Senior Platform Engineer',
     summary:
-      'Developed internal production tools for enhanced efficiency, maintained and optimized asset pipelines and editors, and collaborated across teams to meet production-specific needs on the Anvil engine.',
-    tags: ['Production tools', 'Asset pipelines', 'Editors', 'Anvil'],
-    figures: [
-      {
-        src: '/assets/ac-shadows.jpg',
-        alt: "Assassin's Creed Shadows screenshot: Naoe leaping across a tiled rooftop in feudal Japan",
-        caption: 'Assassin’s Creed Shadows — promotional screenshot © Ubisoft',
-      },
-    ],
+      'Built the Sofia studio’s build platform: Horde CI for a new Unreal Engine project, a Semaphore server that deploys 10 hosts in about 15 minutes instead of 3 days by hand, and Helios, a custom monitoring system for the whole server room — all on a 3-machine high-availability Proxmox cluster.',
+    tags: ['Horde CI', 'Unreal Engine', 'Semaphore', 'Proxmox HA', 'Komodo'],
     rows: [
       {
-        label: 'What I did',
+        label: 'Impact',
         segments: [
-          { text: 'Built ' },
-          { text: 'internal production tools', bold: true },
-          {
-            text: ' to make the team’s day-to-day work more efficient, and maintained and optimized the ',
-          },
-          { text: 'asset pipelines and editors', bold: true },
-          {
-            text: ' production relied on — working across teams to meet production-specific needs on the ',
-          },
-          { text: 'Anvil engine', bold: true },
-          { text: '.' },
+          { text: 'Deployment for the new project takes about ' },
+          { text: '15 minutes for 10 hosts', bold: true },
+          { text: ' — work that would have taken ' },
+          { text: '3 days by hand', bold: true },
+          { text: '. More than ' },
+          { text: '40 hosts', bold: true },
+          { text: ' are managed through Semaphore.' },
         ],
       },
       {
-        label: 'Tech',
+        label: 'What I did',
         segments: [
-          { text: 'Anvil engine · production tools · asset pipelines · editors' },
+          { text: 'Set up the full ' },
+          { text: 'Horde CI', bold: true },
+          {
+            text: ' for Unreal Engine and the CI for the studio’s new project; deployed a ',
+          },
+          { text: 'Semaphore', bold: true },
+          { text: ' server dedicated to the Sofia studio; and built ' },
+          { text: 'Helios', bold: true },
+          {
+            text: ', a custom monitoring system for the entire Sofia server room — build metrics, who is connected to each machine, and more.',
+          },
+        ],
+      },
+      {
+        label: 'Stack',
+        segments: [
+          { text: 'All of these services run on a ' },
+          { text: '3-machine high-availability cluster', bold: true },
+          { text: ' on Proxmox, managed with Komodo.' },
         ],
       },
       {
         label: 'Context',
         segments: [
           {
-            text: 'Junior Tools Developer at Ubisoft Sofia, June 2024 – March 2025 — a move from pipelines into the tools side of game production.',
+            text: 'Internal platform work at Gameloft Sofia, alongside release engineering for Disney Speedstorm. Helios is proprietary, so there is no screenshot to show.',
           },
         ],
       },
@@ -104,7 +115,7 @@ export const projects: Project[] = [
     title: 'Assassin’s Creed Mirage + Valhalla',
     org: 'Ubisoft Sofia — DevOps Engineer',
     summary:
-      'Managed CI/CD pipelines and infrastructure automation across Mirage and Valhalla — Dawn of Ragnarök. Containerized environments with Docker and scripted automation in Bash, PowerShell and C#.',
+      'Part of the team running CI/CD for Mirage and Valhalla — Dawn of Ragnarök: around 100 full builds a week plus preflights across 400+ hosts, with full game builds of around 8 hours. Containerized environments with Docker and scripted automation in Bash, PowerShell and C#.',
     tags: ['CI/CD', 'Docker', 'Bash', 'PowerShell', 'C#'],
     figures: [
       {
@@ -120,6 +131,18 @@ export const projects: Project[] = [
     ],
     rows: [
       {
+        label: 'Scale',
+        segments: [
+          { text: 'Around ' },
+          { text: '100 full builds a week', bold: true },
+          { text: ', plus preflights, across ' },
+          { text: '400+ managed hosts', bold: true },
+          { text: '; a full game build took around ' },
+          { text: '8 hours', bold: true },
+          { text: '. Run by a whole team, of which I was one engineer.' },
+        ],
+      },
+      {
         label: 'What I did',
         segments: [
           { text: 'Ran ' },
@@ -131,14 +154,6 @@ export const projects: Project[] = [
           { text: ' to optimize system deployment, and scripted the automation glue in ' },
           { text: 'Bash, PowerShell and C#', bold: true },
           { text: '.' },
-        ],
-      },
-      {
-        label: 'Tech',
-        segments: [
-          {
-            text: 'CI/CD · Docker · Bash · PowerShell · C# · infrastructure automation',
-          },
         ],
       },
       {
@@ -157,25 +172,25 @@ export const projects: Project[] = [
     title: 'Kubernetes Migration at UBB',
     org: 'United Bulgarian Bank — DevOps Engineer',
     summary:
-      'Created a new GitLab CI/CD pipeline for the online banking team, migrated parts of the existing OKD pipelines to a new Kubernetes environment, and supported development teams through the migration.',
-    tags: ['GitLab CI/CD', 'Kubernetes', 'OKD', 'Migration support'],
+      'Created the main GitLab CI/CD pipeline for the online banking app — C# microservices migrated from a monolith server — moved parts of the existing OKD pipelines to a new Kubernetes environment, and supported development teams through the migration.',
+    tags: ['GitLab CI/CD', 'Kubernetes', 'OKD', 'C# microservices'],
     migrationArt: true,
     rows: [
       {
         label: 'What I did',
         segments: [
-          { text: 'Created a ' },
-          { text: 'new GitLab CI/CD pipeline', bold: true },
-          { text: ' for the online banking team, migrated parts of the existing ' },
+          { text: 'Created the ' },
+          { text: 'main GitLab CI/CD pipeline', bold: true },
+          { text: ' for the online banking app, which runs as ' },
+          { text: 'C# microservices', bold: true },
+          {
+            text: ' migrated from a monolith server; migrated parts of the existing ',
+          },
           { text: 'OKD pipelines', bold: true },
           { text: ' onto a new ' },
           { text: 'Kubernetes environment', bold: true },
-          { text: ', and supported the development teams through the migration.' },
+          { text: '; and supported the development teams through the migration.' },
         ],
-      },
-      {
-        label: 'Tech',
-        segments: [{ text: 'GitLab CI/CD · Kubernetes · OKD' }],
       },
       {
         label: 'Context',

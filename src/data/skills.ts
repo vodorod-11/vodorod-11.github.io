@@ -5,7 +5,14 @@ export const skillGroups: SkillGroup[] = [
   {
     id: 'programming',
     title: 'Programming',
-    skills: ['Python', 'C#', 'Bash', 'PowerShell', 'Lua'],
+    skills: [
+      'Python',
+      'C#',
+      'Bash',
+      'PowerShell',
+      'Lua',
+      'C++ (fundamentals)',
+    ],
   },
   {
     id: 'devops',
@@ -16,6 +23,7 @@ export const skillGroups: SkillGroup[] = [
       'GitLab CI/CD',
       'TeamCity',
       'Jenkins',
+      'Horde (Unreal Engine CI)',
       'Azure',
       'Prometheus',
       'Grafana',
@@ -28,6 +36,9 @@ export const skillGroups: SkillGroup[] = [
       'Linux',
       'Windows Server',
       'AWX / Ansible',
+      'Semaphore',
+      'Proxmox (HA cluster)',
+      'Komodo',
       'OKD',
       'SN-DBS redistributed compilation',
       'Asset pipelines',

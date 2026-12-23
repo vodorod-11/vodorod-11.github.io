@@ -65,3 +65,20 @@
   font-family:var(--mono); font-size:12px; font-weight:500; color:var(--muted);
   background:var(--chip); border:1px solid var(--line); border-radius:999px; padding:4px 11px;
 }
+/* Collapsed cards stretch to equal heights; once one opens, each card
+   takes its own height so the neighbour doesn't become a tall empty box. */
+.proj-grid:has(.proj.open) { align-items:start; }
+.proj-grid:has(.proj.open) .proj { height:auto; }
+
+/* ---------- Side quests (personal projects) ---------- */
+.side-quest {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:18px 28px;
+  margin-top:16px; padding:24px 26px; border-radius:var(--radius);
+  background:var(--surface); border:1px dashed rgba(212,169,78,.45);
+}
+.side-quest-body { flex:1 1 320px; min-width:0; }
+.side-quest .p-kicker { font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+.side-quest h3 { font-family:var(--display); font-weight:700; font-size:20px; letter-spacing:.02em; margin:9px 0 0; line-height:1.25; }
+.side-quest p { color:var(--muted); font-size:15.5px; margin:10px 0 0; max-width:52em; }
+.side-quest .tags { margin-top:14px; }
+.side-quest .btn { flex:none; }

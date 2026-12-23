@@ -6,7 +6,7 @@ export default function Nav() {
           <span className="mark" aria-hidden="true">
             NI
           </span>
-          <span>
+          <span className="brand-text">
             Nenko Ivanov<small>Platform Engineer · Sofia</small>
           </span>
         </a>

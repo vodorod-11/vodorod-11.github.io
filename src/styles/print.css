@@ -18,7 +18,7 @@
   h1 { font-size:44pt; } h1 .grad { background:none; color:#111; }
   .eyebrow { font-family:var(--mono); letter-spacing:.14em; }
   section { padding-top:26px; }
-  .proj, .job-card, .skill-group, .card, .stat, .contact { box-shadow:none; break-inside:avoid; background:#fff; }
+  .proj, .side-quest, .job-card, .skill-group, .card, .stat, .contact { box-shadow:none; break-inside:avoid; background:#fff; }
   .proj::before { display:none; }
   .job { break-inside:avoid; }
   .skill-group[hidden] { display:block; }

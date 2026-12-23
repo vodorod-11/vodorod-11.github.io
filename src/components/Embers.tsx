@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { reducedMotion } from '../lib/motion';
 
 /** Subtle gold ember particles — respects prefers-reduced-motion. */
 export default function Embers() {
@@ -7,7 +8,7 @@ export default function Embers() {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (reducedMotion()) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 

@@ -1,4 +1,5 @@
 import Background from './components/Background';
+import Contact from './components/Contact';
 import Embers from './components/Embers';
 import FeaturedProjects from './components/FeaturedProjects';
 import Footer from './components/Footer';
@@ -36,8 +37,11 @@ export default function App() {
         />
         <Skills />
         <Background />
-        <Footer />
+        <Contact />
       </main>
+      <div className="wrap">
+        <Footer />
+      </div>
     </>
   );
 }

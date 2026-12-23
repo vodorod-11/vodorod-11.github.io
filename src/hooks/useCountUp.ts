@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { reducedMotion } from '../lib/motion';
 
-/** Eased count-up to `target` once mounted (instant under reduced motion). */
+/**
+ * Eased count-up from 0 to `target` after mount (instant under reduced
+ * motion). Starts at 0 so the final number never flashes before the
+ * animation, and the effect is restartable, so it also completes under
+ * StrictMode's mount → cleanup → mount cycle in development.
+ */
 export function useCountUp(target: number): number {
-  const [value, setValue] = useState(target);
-  const started = useRef(false);
+  const [value, setValue] = useState(() => (reducedMotion() ? target : 0));
 
   useEffect(() => {
-    if (started.current) return;
-    started.current = true;
     if (reducedMotion()) {
       setValue(target);
       return;
@@ -19,7 +21,7 @@ export function useCountUp(target: number): number {
       let start: number | null = null;
       const dur = 1200;
       const tick = (ts: number) => {
-        if (!start) start = ts;
+        if (start === null) start = ts;
         const p = Math.min(1, (ts - start) / dur);
         setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
         if (p < 1) raf = requestAnimationFrame(tick);

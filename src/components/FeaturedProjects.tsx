@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { MouseEvent } from 'react';
 import { projects } from '../data';
 import type { Project } from '../data';
 import { ChevronIcon } from './icons';
+import SideQuests from './SideQuests';
 
 function MigrationArt() {
   return (
@@ -77,16 +79,39 @@ function MigrationArt() {
   );
 }
 
+/** True from the first print request on, so a printout gets every screenshot. */
+function usePrintRequested(): boolean {
+  const [requested, setRequested] = useState(false);
+
+  useEffect(() => {
+    // Synchronous, so the images are in the DOM before the print snapshot.
+    const onBeforePrint = () => flushSync(() => setRequested(true));
+    window.addEventListener('beforeprint', onBeforePrint);
+    return () => window.removeEventListener('beforeprint', onBeforePrint);
+  }, []);
+
+  return requested;
+}
+
 function ProjectCard({
   project,
   open,
+  forceMedia,
   onToggle,
 }: {
   project: Project;
   open: boolean;
+  /** Mount the screenshots even if the card was never opened (print). */
+  forceMedia: boolean;
   onToggle: () => void;
 }) {
   const moreId = `${project.id}-more`;
+
+  // Screenshots are mounted the first time the briefing opens and then kept,
+  // so collapsed cards do not download images nobody has asked to see.
+  const [mediaMounted, setMediaMounted] = useState(open || forceMedia);
+  if ((open || forceMedia) && !mediaMounted) setMediaMounted(true);
+  const figures = mediaMounted ? project.figures : undefined;
 
   const handleCardClick = (ev: MouseEvent<HTMLElement>) => {
     if ((ev.target as HTMLElement).closest('.proj-toggle, a')) return;
@@ -113,28 +138,26 @@ function ProjectCard({
       <div className="proj-more" id={moreId}>
         <div className="proj-more-inner">
           {project.migrationArt && <MigrationArt />}
-          {project.figures && project.figures.length === 1 && (
+          {figures && figures.length === 1 && (
             <figure className="proj-fig">
               <img
-                src={project.figures[0].src}
+                src={figures[0].src}
                 width={1280}
                 height={720}
-                loading="lazy"
                 decoding="async"
-                alt={project.figures[0].alt}
+                alt={figures[0].alt}
               />
-              <figcaption>{project.figures[0].caption}</figcaption>
+              <figcaption>{figures[0].caption}</figcaption>
             </figure>
           )}
-          {project.figures && project.figures.length > 1 && (
+          {figures && figures.length > 1 && (
             <div className="proj-figs">
-              {project.figures.map((fig) => (
+              {figures.map((fig) => (
                 <figure className="proj-fig" key={fig.src}>
                   <img
                     src={fig.src}
                     width={1280}
                     height={720}
-                    loading="lazy"
                     decoding="async"
                     alt={fig.alt}
                   />
@@ -181,6 +204,7 @@ function ProjectCard({
 
 export default function FeaturedProjects() {
   const [openId, setOpenId] = useState<string | null>(null);
+  const printRequested = usePrintRequested();
 
   return (
     <section id="projects" aria-labelledby="projects-h">
@@ -190,8 +214,8 @@ export default function FeaturedProjects() {
           <h2 id="projects-h">Featured projects</h2>
         </div>
         <p className="sec-sub">
-          Release engineering, tools development and cloud migration — the work
-          behind the titles. Select a card to open the full quest briefing.
+          Release engineering, platform engineering and cloud migration — the
+          work behind the titles. Select a card to open the full quest briefing.
         </p>
         <hr className="sec-rule" />
       </div>
@@ -201,12 +225,14 @@ export default function FeaturedProjects() {
             key={project.id}
             project={project}
             open={openId === project.id}
+            forceMedia={printRequested}
             onToggle={() =>
               setOpenId((cur) => (cur === project.id ? null : project.id))
             }
           />
         ))}
       </div>
+      <SideQuests />
     </section>
   );
 }

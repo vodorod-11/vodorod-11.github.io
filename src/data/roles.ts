@@ -10,12 +10,15 @@ export const roles: Role[] = [
     project: 'Disney Speedstorm',
     current: true,
     summary:
-      'Release engineering for Disney Speedstorm — Python CI, AWX-configured build machines and SN-DBS compilation.',
+      'Release engineering for Disney Speedstorm and the Sofia studio’s build platform — SN-DBS compilation, AWX and Semaphore automation, Horde CI and monitoring.',
     navLabel: 'Gameloft ’25',
     bullets: [
-      'Updated the Python CI library to produce a game version for the Chinese release.',
-      'Automated build machine configuration using AWX Ansible server.',
-      'Improved code compilation by introducing SN-DBS redistributed compilation to the flow.',
+      'Cut compile times by almost 60% by introducing SN-DBS redistributed compilation to the flow.',
+      'Automated build-host setup for the Barcelona studio (80 hosts) with an AWX Ansible server — one machine took 3 hours by hand; the whole fleet now deploys in 30 minutes.',
+      'Set up the full Horde CI for Unreal Engine and the CI for the Sofia studio’s new project.',
+      'Deployed a Semaphore server for the Sofia studio (40+ hosts): 10 hosts deploy in about 15 minutes instead of 3 days by hand.',
+      'Built Helios, a custom monitoring system for the Sofia server room — build metrics, who is connected to each machine, and more.',
+      'Run all of these services on a 3-machine high-availability Proxmox cluster managed with Komodo.',
     ],
   },
   {
@@ -24,10 +27,10 @@ export const roles: Role[] = [
     org: 'United Bulgarian Bank, Sofia',
     when: 'Apr 2025 – July 2025',
     summary:
-      'Built GitLab CI/CD for the online banking team and migrated OKD pipelines to Kubernetes.',
+      'Built the main GitLab CI/CD pipeline for the online banking app and migrated OKD pipelines to Kubernetes.',
     navLabel: 'UBB ’25',
     bullets: [
-      'Created new GitLab CI/CD pipeline for the online banking team.',
+      'Created the main GitLab CI/CD pipeline for the online banking app — C# microservices migrated from a monolith server.',
       'Migrated parts of the existing OKD pipelines to a new Kubernetes environment.',
       'Provided support for development teams during migration.',
     ],
@@ -39,12 +42,12 @@ export const roles: Role[] = [
     when: 'Jun 2024 – Mar 2025',
     project: 'Anvil – Assassin’s Creed Shadows',
     summary:
-      'Internal Anvil production tools, asset pipelines and editors for Assassin’s Creed Shadows.',
+      'Anvil editor work for Assassin’s Creed Shadows — bug fixes and performance improvements.',
     navLabel: 'Ubisoft ’24',
     bullets: [
-      'Developed internal production tools for enhanced efficiency.',
-      'Maintained and optimized asset pipelines and editors.',
-      'Collaborated across teams to meet production-specific needs.',
+      'Fixed bugs in the Anvil editor’s brush tools.',
+      'Corrected date-time handling in the editor’s file managers.',
+      'Made performance improvements in editor code.',
     ],
   },
   {
@@ -57,6 +60,7 @@ export const roles: Role[] = [
       'CI/CD and infrastructure automation for Assassin’s Creed Mirage and Valhalla — Dawn of Ragnarök.',
     navLabel: 'Ubisoft ’21',
     bullets: [
+      'Part of the team running around 100 full builds a week, plus preflights, across 400+ hosts; full game builds took around 8 hours.',
       'Managed CI/CD pipelines and infrastructure automation.',
       'Containerized environments using Docker; optimized system deployment.',
       'Scripted automation with Bash, PowerShell, and C#.',

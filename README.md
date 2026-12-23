@@ -19,9 +19,10 @@ Live at **https://vodorod-11.github.io/**
 
 ```sh
 npm install
-npm run dev      # start the Vite dev server
-npm run build    # type-check + production build into dist/
-npm run preview  # preview the production build locally
+npm run dev        # start the Vite dev server
+npm run typecheck  # type-check only
+npm run build      # type-check + production build into dist/
+npm run preview    # preview the production build locally
 ```
 
 ## Deployment
@@ -34,24 +35,30 @@ and `actions/deploy-pages`.
 One-time repo setup: in **Settings → Pages**, set the source to
 **GitHub Actions**.
 
+Pull requests are type-checked and built by `.github/workflows/ci.yml`, so
+a change that does not compile is caught before it reaches `main`.
+
 ## Project structure
 
 ```
 index.html                  Vite entry page
 public/
   favicon.svg               gold quest-diamond "N" icon
+  apple-touch-icon.png      180×180 PNG of the same icon (iOS ignores SVG)
+  404.html                  static not-found page served by GitHub Pages
+  robots.txt  sitemap.xml   crawler hints
   assets/                   game screenshots
 src/
   main.tsx                  React entry
   App.tsx                   page composition only
-  data.ts                   thin re-export barrel (imports stay stable)
   data/                     content, one module per domain
     profile.ts              contact links, route stops, stats
     projects.ts             featured projects + quest briefings
     roles.ts                quest-log experience timeline
     skills.ts               skill groups + interests
+    sideProjects.ts         personal open-source projects
     background.ts           education, certifications, languages
-    index.ts                barrel
+    index.ts                barrel — components import from '../data'
   types/
     index.ts                shared content interfaces
   hooks/
@@ -66,7 +73,8 @@ src/
   components/
     Nav.tsx  Hero.tsx  RouteCard.tsx  Stats.tsx
     FeaturedProjects.tsx  QuestLog.tsx  Skills.tsx
-    Background.tsx  Footer.tsx  Embers.tsx  icons.tsx
+    SideQuests.tsx  Background.tsx  Contact.tsx  Footer.tsx
+    Embers.tsx  icons.tsx
 ```
 
 Edit content in `src/data/*`, styling in `src/styles/*`, behaviour in

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { skillGroups } from '../data';
+import { interests, skillGroups } from '../data';
 import type { SkillGroupId } from '../data';
 
 type Filter = 'all' | SkillGroupId;
@@ -66,17 +66,16 @@ export default function Skills() {
           <h2 id="skills-h">Skills</h2>
         </div>
         <p className="sec-sub">
-          Filter by area — drawn from LinkedIn, the CV and the roles above.
+          Filter by area.
         </p>
         <hr className="sec-rule" />
       </div>
-      <div className="tabs" role="tablist" aria-label="Filter skills by category">
+      <div className="tabs" role="group" aria-label="Filter skills by category">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             type="button"
-            role="tab"
-            aria-selected={filter === tab.id}
+            aria-pressed={filter === tab.id}
             onClick={() => setFilter(tab.id)}
           >
             {tab.label}
@@ -110,7 +109,7 @@ export default function Skills() {
         })}
       </div>
       <p className="skill-note">
-        {'// interests: DevOps automation · software development · CI/CD optimization · cloud platforms · Python programming'}
+        {`// interests: ${interests.join(' · ')}`}
       </p>
     </section>
   );

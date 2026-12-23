@@ -6,7 +6,7 @@
   transition:border-color .2s ease, color .2s ease, background .2s ease;
 }
 .tabs button:hover { color:var(--ink); border-color:var(--accent); }
-.tabs button[aria-selected="true"] {
+.tabs button[aria-pressed="true"] {
   background:linear-gradient(120deg,var(--accent2),var(--accent)); color:#1c1206;
   border-color:transparent; box-shadow:var(--glow);
 }

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { stats } from '../data';
 import { useCountUp } from '../hooks/useCountUp';
 
@@ -16,7 +17,13 @@ export default function Stats() {
               className="num"
               style={{ fontSize: 'clamp(24px,3vw,34px)', paddingTop: 8 }}
             >
-              CI/CD<em>·</em>K8s<em>·</em>Py
+              {/* "A·B·C" from the data, with the separators in the accent colour. */}
+              {stat.display.split('·').map((part, i) => (
+                <Fragment key={part}>
+                  {i > 0 && <em>·</em>}
+                  {part}
+                </Fragment>
+              ))}
             </div>
           ) : (
             <div className="num">
