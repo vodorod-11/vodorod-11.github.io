@@ -6,24 +6,17 @@ import { reducedMotion } from '../lib/motion';
  * Quest-log navigation state: which role cards are expanded, which are
  * flashing gold, and route-stop / mini-nav selection (auto-expand the
  * target card(s), smooth-scroll to them, flash as the scroll lands).
- * A deep link straight to a quest-log entry (#job-…) starts expanded
+ * A deep link straight to a quest-log entry (#job-…) expands, scrolls
  * and flashes too. The current role starts expanded; the rest start
  * collapsed so the chapter is scannable.
  */
 export function useQuestFlash() {
   const [flashedIds, setFlashedIds] = useState<ReadonlySet<string>>(new Set());
-  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(() => {
-    const initial = new Set(
-      roles.filter((role) => role.current).map((role) => role.id),
-    );
-    if (
-      typeof window !== 'undefined' &&
-      window.location.hash.startsWith('#job-')
-    ) {
-      initial.add(window.location.hash.slice(1));
-    }
-    return initial;
-  });
+  // Same initial state in the prerendered HTML and in the browser; a deep
+  // link is applied after mount (see the effect below).
+  const [expandedIds, setExpandedIds] = useState<ReadonlySet<string>>(
+    () => new Set(roles.filter((role) => role.current).map((role) => role.id)),
+  );
   const flashTimer = useRef<number | undefined>(undefined);
   const scrollTimer = useRef<number | undefined>(undefined);
 
@@ -90,13 +83,14 @@ export function useQuestFlash() {
     [expandJobs, flashJobs],
   );
 
-  // Deep link straight to a quest-log entry flashes it too
-  // (it already starts expanded via the state initializer).
+  // Deep link straight to a quest-log entry: expand it, scroll to it and
+  // flash it once the page has mounted.
   useEffect(() => {
-    if (window.location.hash.startsWith('#job-')) {
-      flashJobs([window.location.hash.slice(1)]);
-    }
-  }, [flashJobs]);
+    if (!window.location.hash.startsWith('#job-')) return;
+    const id = window.location.hash.slice(1);
+    const raf = requestAnimationFrame(() => selectStop([id]));
+    return () => cancelAnimationFrame(raf);
+  }, [selectStop]);
 
   return {
     flashedIds,

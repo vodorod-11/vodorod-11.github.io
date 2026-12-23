@@ -1,21 +1,20 @@
 import { useEffect, useState } from 'react';
 import { reducedMotion } from '../lib/motion';
+import { useHydrated } from './useHydrated';
 
 /**
- * Eased count-up from 0 to `target` after mount (instant under reduced
- * motion). Starts at 0 so the final number never flashes before the
- * animation, and the effect is restartable, so it also completes under
- * StrictMode's mount → cleanup → mount cycle in development.
+ * Eased count-up from 0 to `target` once the app is running in the browser.
+ * The prerendered HTML (and reduced-motion users) get the final number, so
+ * the page reads correctly without JavaScript.
  */
 export function useCountUp(target: number): number {
-  const [value, setValue] = useState(() => (reducedMotion() ? target : 0));
+  const hydrated = useHydrated();
+  const animate = hydrated && !reducedMotion();
+  /** Eased progress, 0 → 1. */
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    if (reducedMotion()) {
-      setValue(target);
-      return;
-    }
-    setValue(0);
+    if (!animate) return;
     let raf = 0;
     const timer = window.setTimeout(() => {
       let start: number | null = null;
@@ -23,7 +22,7 @@ export function useCountUp(target: number): number {
       const tick = (ts: number) => {
         if (start === null) start = ts;
         const p = Math.min(1, (ts - start) / dur);
-        setValue(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        setProgress(1 - Math.pow(1 - p, 3));
         if (p < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
@@ -32,7 +31,7 @@ export function useCountUp(target: number): number {
       window.clearTimeout(timer);
       cancelAnimationFrame(raf);
     };
-  }, [target]);
+  }, [animate]);
 
-  return value;
+  return animate ? Math.round(target * progress) : target;
 }

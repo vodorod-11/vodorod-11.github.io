@@ -5,4 +5,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: '/',
   plugins: [react()],
+  define: {
+    // Shared by the prerender and the client bundle so hydration matches.
+    __BUILD_YEAR__: new Date().getFullYear(),
+  },
 });

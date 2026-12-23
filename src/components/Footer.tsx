@@ -1,8 +1,16 @@
+import { useSyncExternalStore } from 'react';
 import { links } from '../data';
+import { subscribeNever } from '../hooks/useHydrated';
 
 /** Site footer — rendered outside <main> so it is the page's contentinfo landmark. */
 export default function Footer() {
-  const year = new Date().getFullYear();
+  // The prerendered HTML carries the build year; the browser swaps in the
+  // current year after hydration if the calendar has moved on since.
+  const year = useSyncExternalStore(
+    subscribeNever,
+    () => new Date().getFullYear(),
+    () => __BUILD_YEAR__,
+  );
   return (
     <footer>
       <span>

@@ -214,8 +214,9 @@ export default function FeaturedProjects() {
           <h2 id="projects-h">Featured projects</h2>
         </div>
         <p className="sec-sub">
-          Release engineering, platform engineering and cloud migration — the
-          work behind the titles. Select a card to open the full quest briefing.
+          Release engineering, platform engineering, tools development and cloud
+          migration — the work behind the titles. Select a card to open the full
+          quest briefing.
         </p>
         <hr className="sec-rule" />
       </div>

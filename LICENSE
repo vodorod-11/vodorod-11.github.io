@@ -1,0 +1,17 @@
+Copyright (c) 2026 Nenko Ivanov. All rights reserved.
+
+This repository contains the source code and content of a personal
+portfolio website. It is published so the site can be built and viewed;
+it is not open source.
+
+No permission is granted to copy, modify, redistribute or reuse the
+source code, text, design or other content of this repository, in whole
+or in part, without prior written permission from the copyright holder.
+
+Third-party material remains the property of its owners. In particular,
+game titles, logos and promotional screenshots under public/assets/ are
+copyright of their respective publishers (Ubisoft, Disney, Gameloft) and
+are shown for identification of professional work only.
+
+Open-source dependencies listed in package.json are distributed under
+their own licenses.

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { roles } from '../data';
 import type { Role } from '../data';
+import { useHydrated } from '../hooks/useHydrated';
 import { reducedMotion } from '../lib/motion';
 import { ChevronIcon } from './icons';
 
@@ -108,6 +109,8 @@ export default function QuestLog({
   const [litIds, setLitIds] = useState<ReadonlySet<string>>(new Set());
   const [activeId, setActiveId] = useState<string | null>(null);
   const allExpanded = expandedIds.size === roles.length;
+  // Without motion there is no scroll-driven lighting: every marker is lit.
+  const allLit = useHydrated() && reducedMotion();
 
   // Scroll-linked timeline: gold fill grows down the dashed route,
   // diamond markers light up as their card is reached (and stay lit),
@@ -119,7 +122,6 @@ export default function QuestLog({
 
     if (reducedMotion()) {
       fill.style.transform = 'scaleY(1)';
-      setLitIds(new Set(roles.map((role) => role.id)));
       return;
     }
 
@@ -197,7 +199,7 @@ export default function QuestLog({
                 key={role.id}
                 role={role}
                 open={expandedIds.has(role.id)}
-                lit={litIds.has(role.id)}
+                lit={allLit || litIds.has(role.id)}
                 flashed={flashedIds.has(role.id)}
                 onToggle={() => onToggleJob(role.id)}
               />
@@ -215,7 +217,7 @@ export default function QuestLog({
                   className={[
                     'quest-nav-stop',
                     activeId === role.id ? 'active' : '',
-                    litIds.has(role.id) || expandedIds.has(role.id)
+                    allLit || litIds.has(role.id) || expandedIds.has(role.id)
                       ? 'lit'
                       : '',
                   ]

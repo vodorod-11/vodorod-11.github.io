@@ -30,6 +30,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Nenko Ivanov — Senior Platform Engineer</title>
+    <script>
+      // Runs before first paint. The page is prerendered, so without JS all
+      // content is simply visible; with JS, reveal-on-scroll blocks wait for
+      // the app (see ".js:not(.hydrated) .reveal" in base.css). The timeout
+      // is a failsafe in case the bundle never loads.
+      document.documentElement.classList.add('js');
+      setTimeout(function () {
+        document.documentElement.classList.add('hydrated');
+      }, 4000);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -65,30 +75,6 @@
   </head>
   <body>
     <div id="root"></div>
-    <noscript>
-      <div
-        style="
-          max-width: 40em;
-          margin: 12vh auto;
-          padding: 0 20px;
-          font-family: system-ui, sans-serif;
-          color: #f5ead2;
-          background: #100b06;
-        "
-      >
-        <h1>Nenko Ivanov</h1>
-        <p>
-          Senior Platform Engineer at Gameloft Sofia — CI/CD pipelines,
-          Kubernetes, Python automation and AAA game release engineering.
-        </p>
-        <p>
-          The full portfolio needs JavaScript. You can still find me on
-          <a href="https://www.linkedin.com/in/nenko-ivanov-79360590/" style="color: #e8c87a">LinkedIn</a>
-          and
-          <a href="https://github.com/vodorod-11" style="color: #e8c87a">GitHub</a>.
-        </p>
-      </div>
-    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

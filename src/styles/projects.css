@@ -1,5 +1,9 @@
 /* ---------- Projects ---------- */
 .proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:stretch; }
+/* With an odd number of cards the first (current flagship) spans the row,
+   so the grid never ends on a lone half-width card. */
+.proj-grid > .proj:first-child:nth-last-child(odd) { grid-column:1 / -1; }
+.proj-grid > .proj:first-child:nth-last-child(odd) .proj-fig { max-width:640px; }
 .proj {
   display:flex; flex-direction:column; height:100%;
   background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);

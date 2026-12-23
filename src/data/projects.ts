@@ -12,7 +12,7 @@ export const projects: Project[] = [
     tags: ['SN-DBS', 'AWX / Ansible', 'Build automation'],
     figures: [
       {
-        src: '/assets/speedstorm.jpg',
+        src: '/assets/speedstorm.webp',
         alt: 'Disney Speedstorm screenshot: Stitch and Angel racing karts on a tropical coastal track',
         caption: 'Disney Speedstorm — promotional screenshot © Disney / Gameloft',
       },
@@ -119,12 +119,12 @@ export const projects: Project[] = [
     tags: ['CI/CD', 'Docker', 'Bash', 'PowerShell', 'C#'],
     figures: [
       {
-        src: '/assets/ac-mirage.jpg',
+        src: '/assets/ac-mirage.webp',
         alt: "Assassin's Creed Mirage screenshot: Basim fighting guards in a sunlit Baghdad courtyard",
         caption: 'Mirage © Ubisoft',
       },
       {
-        src: '/assets/ac-valhalla.jpg',
+        src: '/assets/ac-valhalla.webp',
         alt: "Assassin's Creed Valhalla screenshot: Eivor in combat in a misty forest",
         caption: 'Valhalla © Ubisoft',
       },
@@ -161,6 +161,44 @@ export const projects: Project[] = [
         segments: [
           {
             text: 'DevOps Engineer at Ubisoft Sofia, April 2021 – June 2024, after joining the studio in 2019 as a Junior DevOps Engineer building automated build systems for Valhalla.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'proj-shadows',
+    kicker: 'Tools Development',
+    title: 'Assassin’s Creed Shadows — Anvil',
+    org: 'Ubisoft Sofia — Junior Tools Developer',
+    summary:
+      'Worked on the Anvil editor during Shadows production: fixed bugs in the brush tools, corrected date-time handling in the file managers, and made performance improvements in editor code.',
+    tags: ['Anvil editor', 'Bug fixing', 'Performance', 'Tools'],
+    figures: [
+      {
+        src: '/assets/ac-shadows.webp',
+        alt: "Assassin's Creed Shadows screenshot: Naoe leaping across a tiled rooftop in feudal Japan",
+        caption: 'Assassin’s Creed Shadows — promotional screenshot © Ubisoft',
+      },
+    ],
+    rows: [
+      {
+        label: 'What I did',
+        segments: [
+          { text: 'Mostly maintenance on the ' },
+          { text: 'Anvil editor', bold: true },
+          { text: ': bug fixes in the ' },
+          { text: 'brush tools', bold: true },
+          { text: ', date-time fixes in the ' },
+          { text: 'file managers', bold: true },
+          { text: ', and performance improvements in editor code.' },
+        ],
+      },
+      {
+        label: 'Context',
+        segments: [
+          {
+            text: 'Junior Tools Developer at Ubisoft Sofia, June 2024 – March 2025 — a move from pipelines into the tools side of game production.',
           },
         ],
       },
